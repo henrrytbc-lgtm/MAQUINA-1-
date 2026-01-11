@@ -1,0 +1,27 @@
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# 1. Creación de datos de ejemplo (Sustituir por tu archivo Excel/CSV)
+data = {
+    'metros_construidos': [50, 80, 120, 150, 200, 300],
+    'precio_usd': [75000, 110000, 165000, 210000, 280000, 420000]
+}
+df = pd.DataFrame(data)
+
+# 2. Entrenamiento del modelo
+X = df[['metros_construidos']] # Variable independiente
+y = df['precio_usd']           # Variable dependiente (lo que queremos predecir)
+
+modelo = LinearRegression()
+modelo.fit(X, y)
+
+# 3. Función de Predicción
+def predecir_precio(m2):
+    prediccion = modelo.predict([[m2]])
+    return prediccion[0]
+
+# Ejemplo de uso:
+m2_cliente = float(input("Ingrese los metros construidos: "))
+precio_final = predecir_precio(m2_cliente)
+
+print(f"El precio estimado para {m2_cliente}m2 es: ${precio_final:,.2f}")
